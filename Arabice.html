@@ -1,0 +1,432 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arabic Department</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f5f2eb;
+    padding: 20px;
+    color: #172f45;
+}
+
+.container {
+    max-width: 1350px;
+    margin: auto;
+    display: flex;
+    gap: 20px;
+}
+
+/* Sidebar */
+
+.sidebar {
+    width: 250px;
+    background: #172f45;
+    color: white;
+    padding: 20px;
+    border-radius: 18px;
+    height: fit-content;
+    flex-shrink: 0;
+}
+
+.sidebar h3 {
+    margin-bottom: 15px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #52677a;
+}
+
+.filter-group {
+    margin-bottom: 22px;
+}
+
+.filter-group h4 {
+    margin-bottom: 10px;
+    color: #e8dfcc;
+}
+
+.filter-group label {
+    display: block;
+    margin-bottom: 10px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.filter-group input {
+    margin-right: 5px;
+    accent-color: #c9b18b;
+}
+
+.reset {
+    width: 100%;
+    padding: 11px;
+    background: #30485c;
+    border: 1px solid #63778a;
+    color: white;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+/* Main Content */
+
+.main-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.top-bar {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 16px;
+}
+
+.search {
+    flex: 1;
+    padding: 13px;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    font-size: 15px;
+}
+
+.sort {
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    background: white;
+}
+
+/* Books Grid */
+
+.books-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+}
+
+.book-card {
+    background: white;
+    padding: 12px;
+    border: 1px solid #e5e1d9;
+    border-radius: 17px;
+    text-align: center;
+    transition: 0.3s;
+}
+
+.book-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px #00000015;
+}
+
+.book-cover {
+    height: 220px;
+    border: 2px solid #a99672;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 15px;
+    font-size: 21px;
+    font-weight: bold;
+    position: relative;
+}
+
+.heart {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: white;
+    color: #172f45;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.book-info h3 {
+    font-size: 15px;
+    margin: 12px 0 7px;
+}
+
+.book-info p {
+    font-size: 12px;
+    color: #888;
+    margin-bottom: 12px;
+}
+
+.book-year {
+    border-top: 1px solid #eee;
+    padding-top: 10px;
+    font-size: 12px;
+    color: #777;
+    margin-bottom: 10px;
+}
+
+.details {
+    display: block;
+    background: #172f45;
+    color: white;
+    text-decoration: none;
+    padding: 11px;
+    border-radius: 9px;
+    font-size: 13px;
+    transition: 0.3s;
+}
+
+.details:hover {
+    background: #a78eae;
+}
+
+/* Book Colors */
+
+.color1 { background: #d8c4a5; color: #392c40; }
+.color2 { background: #60414c; color: white; }
+.color3 { background: #eee5d5; color: #392c40; }
+.color4 { background: #314d43; color: white; }
+.color5 { background: #b9a4a0; color: #392c40; }
+.color6 { background: #354e63; color: white; }
+.color7 { background: #d5c4a5; color: #392c40; }
+.color8 { background: #75634e; color: white; }
+
+/* Pagination */
+
+.pagination {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 18px;
+}
+
+.pagination a {
+    background: white;
+    border: 1px solid #ddd;
+    padding: 8px 15px;
+    border-radius: 8px;
+    text-decoration: none;
+    color: #172f45;
+}
+
+.pagination .active {
+    background: #172f45;
+    color: white;
+}
+
+/* Responsive */
+
+@media (max-width: 1100px) {
+    .books-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 750px) {
+    .container {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+    }
+
+    .books-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 450px) {
+    .books-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .top-bar {
+        flex-direction: column;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Sidebar -->
+
+    <aside class="sidebar">
+
+        <h3>Filter Books</h3>
+
+        <div class="filter-group">
+            <h4>Publication Year</h4>
+
+            <label><input type="checkbox" checked> All Years</label>
+            <label><input type="checkbox"> 2020 - 2024</label>
+            <label><input type="checkbox"> 2015 - 2019</label>
+            <label><input type="checkbox"> Before 2015</label>
+        </div>
+
+        <div class="filter-group">
+            <h4>Book Type</h4>
+
+            <label><input type="checkbox"> Arabic Literature</label>
+            <label><input type="checkbox"> Grammar</label>
+            <label><input type="checkbox"> Poetry</label>
+            <label><input type="checkbox"> Literary Criticism</label>
+            <label><input type="checkbox"> Rhetoric</label>
+        </div>
+
+        <button class="reset">Reset Filters</button>
+
+    </aside>
+
+
+    <!-- Main Content -->
+
+    <main class="main-content">
+
+        <div class="top-bar">
+
+            <input type="text"
+            class="search"
+            placeholder="Search within Arabic Department...">
+
+            <select class="sort">
+                <option>Sort by: Newest First</option>
+                <option>Oldest First</option>
+                <option>Title A-Z</option>
+            </select>
+
+        </div>
+
+
+        <!-- Books Grid -->
+
+        <div class="books-grid">
+
+            <div class="book-card">
+    <img src="5ALDON.jpg" alt="مقدمة ابن خلدون" style="width: 100%; height: 220px; object-fit: cover; display: block;">
+    <div class="heart">♡</div>
+    <div class="book-info">
+        <h3>مقدمة ابن خلدون</h3>
+        <p>ابن خلدون</p>
+        <div class="book-year">2019 | AR-102</div>
+    </div>
+</div>
+
+
+            <div class="book-card">
+    <div class="book-cover">
+        <img src="ibn el3aqel.jpg" alt="النحو العربي" style="width: 100%; height: 100%; object-fit: cover; display: block;">
+        <div class="heart">♡</div>
+    </div>
+    <div class="book-info">
+        <h3>النحو العربي</h3>
+        <p>ابن عقيل</p>
+        <div class="book-year">2020 | AR-105</div>
+    </div>
+</div>
+
+
+            <div class="book-card">
+    <div class="book-cover">
+        <img src="ali elgarm.jpg" alt="البلاغة الواضحة" style="width: 100%; height: 100%; object-fit: cover; display: block;">
+        <div class="heart">♡</div>
+    </div>
+    <div class="book-info">
+        <h3>البلاغة الواضحة</h3>
+        <p>علي الجارم و مصطفي امين</p>
+        <div class="book-year">2018 | AR-108</div>
+    </div>
+</div>
+
+
+            <div class="book-card">
+    <div class="book-cover">
+        <img src="elmotanaby.jpg" alt="ديوان المتنبي" style="width: 100%; height: 100%; object-fit: cover; display: block;">
+        <div class="heart">♡</div>
+    </div>
+    <div class="book-info">
+        <h3>ديوان المتنبي</h3>
+        <p>المتنبي</p>
+        <div class="book-year">2021 | AR-110</div>
+    </div>
+</div>
+
+
+            <div class="book-card">
+    <div class="book-cover">
+        <img src="3awqy.jpg" alt="النقد الأدبي العربي" style="width: 100%; height: 100%; object-fit: cover; display: block;">
+        <div class="heart">♡</div>
+    </div>
+    <div class="book-info">
+        <h3>النقد الأدبي العربي</h3>
+        <p>شوقي ضيف</p>
+        <div class="book-year">2022 | AR-115</div>
+    </div>
+</div>
+
+
+            <div class="book-card">
+    <div class="book-cover">
+        <img src="taha.jpg" alt="الايام" style="width: 100%; height: 100%; object-fit: cover; display: block;">
+        <div class="heart">♡</div>
+    </div>
+    <div class="book-info">
+        <h3>الايام</h3>
+        <p>طه حسين</p>
+        <div class="book-year">2022 | AR-115</div>
+    </div>
+</div>
+
+
+            <div class="book-card">
+    <div class="book-cover">
+        <img src="bala8a.jpg" alt="البلاغة العربية" style="width: 100%; height: 100%; object-fit: cover; display: block;">
+        <div class="heart">♡</div>
+    </div>
+    <div class="book-info">
+        <h3>البلاغة العربية</h3>
+        <p>عبد العزيز عتيق</p>
+        <div class="book-year">2022 | AR-115</div>
+    </div>
+</div>
+
+            <div class="book-card">
+    <div class="book-cover">
+        <img src="kalila.jpg" alt="كليلة ودمنة" style="width: 100%; height: 100%; object-fit: cover; display: block;">
+        <div class="heart">♡</div>
+    </div>
+    <div class="book-info">
+        <h3>كليلة ودمنة</h3>
+        <p>عبد الله بن المقنع</p>
+        <div class="book-year">2022 | AR-115</div>
+    </div>
+</div>
+
+
+        <!-- Pagination -->
+
+        <div class="pagination">
+            <a href="#">‹</a>
+            <a href="#" class="active">1</a>
+            <a href="#">2</a>
+            <a href="#">3</a>
+            <a href="#">›</a>
+        </div>
+
+    </main>
+
+</div>
+
+</body>
+</html>
+

@@ -1,0 +1,452 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>History Department</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f5f2eb;
+    padding: 20px;
+    color: #172f45;
+}
+
+.container {
+    max-width: 1350px;
+    margin: auto;
+    display: flex;
+    gap: 20px;
+}
+
+/* Sidebar */
+
+.sidebar {
+    width: 250px;
+    background-color: #172f45;
+    color: white;
+    padding: 20px;
+    border-radius: 18px;
+    height: fit-content;
+}
+
+.sidebar h3 {
+    margin-bottom: 15px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #52677a;
+}
+
+.filter-group {
+    margin-bottom: 22px;
+}
+
+.filter-group h4 {
+    margin-bottom: 10px;
+    color: #e8dfcc;
+}
+
+.filter-group label {
+    display: block;
+    margin-bottom: 10px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.filter-group input {
+    margin-right: 5px;
+    accent-color: #d9c49e;
+}
+
+.reset {
+    width: 100%;
+    padding: 11px;
+    background-color: #30485c;
+    border: 1px solid #63778a;
+    color: white;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+/* Main Content */
+
+.main-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.top-bar {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 16px;
+}
+
+.search {
+    flex: 1;
+    padding: 13px;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    font-size: 15px;
+}
+
+.sort {
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    background-color: white;
+}
+
+/* Books Grid */
+
+.books-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+}
+
+.book-card {
+    background-color: white;
+    padding: 12px;
+    border: 1px solid #e5e1d9;
+    border-radius: 17px;
+    text-align: center;
+    transition: 0.3s;
+}
+
+.book-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px #00000015;
+}
+
+.book-cover {
+    height: 220px;
+    border: 2px solid #a99672;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 15px;
+    font-size: 22px;
+    font-weight: bold;
+    color: white;
+    position: relative;
+}
+
+.book-cover span {
+    font-size: 22px;
+}
+
+.heart {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: white;
+    color: #172f45;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 17px;
+}
+
+.book-info h3 {
+    font-size: 15px;
+    margin: 12px 0 7px;
+}
+
+.book-info p {
+    font-size: 12px;
+    color: #888;
+    margin-bottom: 12px;
+}
+
+.book-year {
+    border-top: 1px solid #eee;
+    padding-top: 10px;
+    font-size: 12px;
+    color: #777;
+    margin-bottom: 10px;
+}
+
+.details {
+    display: block;
+    background-color: #172f45;
+    color: white;
+    text-decoration: none;
+    padding: 11px;
+    border-radius: 9px;
+    font-size: 13px;
+    transition: 0.3s;
+}
+
+.details:hover {
+    background-color: #b49a70;
+}
+
+/* Book Colors */
+
+.color1 { background-color: #d6c29e; color: #172f45; }
+.color2 { background-color: #194c40; }
+.color3 { background-color: #eee5d5; color: #172f45; }
+.color4 { background-color: #692d30; }
+.color5 { background-color: #344e67; }
+.color6 { background-color: #a47b53; }
+.color7 { background-color: #435b4c; }
+.color8 { background-color: #6c536b; }
+
+/* Pagination */
+
+.pagination {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 18px;
+}
+
+.pagination a {
+    background: white;
+    border: 1px solid #ddd;
+    padding: 8px 15px;
+    border-radius: 8px;
+    text-decoration: none;
+    color: #172f45;
+}
+
+.pagination .active {
+    background-color: #172f45;
+    color: white;
+}
+
+/* Responsive */
+
+@media (max-width: 1100px) {
+    .books-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 750px) {
+    .container {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+    }
+
+    .books-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 450px) {
+    .books-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .top-bar {
+        flex-direction: column;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Sidebar -->
+
+    <aside class="sidebar">
+
+        <h3>Filter Books</h3>
+
+        <div class="filter-group">
+            <h4>Publication Year</h4>
+
+            <label><input type="checkbox" checked> All Years</label>
+            <label><input type="checkbox"> 2020 - 2024</label>
+            <label><input type="checkbox"> 2015 - 2019</label>
+            <label><input type="checkbox"> Before 2015</label>
+        </div>
+
+        <div class="filter-group">
+            <h4>Book Type</h4>
+
+            <label><input type="checkbox"> Textbooks</label>
+            <label><input type="checkbox"> References</label>
+            <label><input type="checkbox"> Ancient History</label>
+            <label><input type="checkbox"> Modern History</label>
+            <label><input type="checkbox"> Research</label>
+        </div>
+
+        <button class="reset">Reset Filters</button>
+
+    </aside>
+
+
+    <!-- Main Content -->
+
+    <main class="main-content">
+
+        <div class="top-bar">
+
+            <input type="text"
+            class="search"
+            placeholder="Search within History Department...">
+
+            <select class="sort">
+                <option>Sort by: Newest First</option>
+                <option>Oldest First</option>
+                <option>Title A-Z</option>
+            </select>
+
+        </div>
+
+
+        <!-- Books -->
+
+        <div class="books-grid">
+
+            <div class="book-card">
+                <div class="book-cover">
+                    <img src="egyptian_civilization. jpg"
+                alt="Ancient egyptian civilization">
+                    <div class="heart">♡</div>
+                </div>
+
+                <div class="book-info">
+                    <h3>Ancient Egyptian Civilization</h3>
+                    <p>Mohamed Bayoumi Mahran</p>
+                    <div class="book-year">1989 | HS-102</div>
+                </div>
+            </div>
+
+
+            <div class="book-card">
+                <div class="book-cover">
+                    <img src="">
+                    <div class="heart">♡</div>
+                </div>
+                <div class="book-info">
+                    <h3>Encyclopedia of Islamic Civilization</h3>
+            <p>Ahmed Shalaby</p>
+                    <div class="book-year">1984 | HS-105</div>
+                    
+                </div>
+            </div>
+
+
+            <div class="book-card">
+                <div class="book-cover color3">
+                    
+                    <div class="heart">♡</div>
+                </div>
+                <div class="book-info">
+                    <h3>History of Greece and Roma</h3>
+                    <p>Lotfi Abdel Wahab</p>
+                    <div class="book-year">2006 | HS-108</div>
+                    
+                </div>
+            </div>
+
+
+            <div class="book-card">
+                <div class="book-cover color4">
+                    
+                    <div class="heart">♡</div>
+                </div>
+                <div class="book-info">
+                    <h3>History of the Modern Word</h3>
+                    <p>Robert Palmer</p>
+                    <div class="book-year">1964 | HS-110</div>
+                    
+                </div>
+            </div>
+
+
+            <div class="book-card">
+                <div class="book-cover color5">
+                    
+                    <div class="heart">♡</div>
+                </div>
+                <div class="book-info">
+                    <h3>History of the Ottoman Empire</h3>
+                    <p>Enas Hosny El-Behagy</p>
+                    <div class="book-year">2016 | HS-115</div>
+                    
+                </div>
+            </div>
+
+
+            <div class="book-card">
+                <div class="book-cover color6">
+                    
+                    <div class="heart">♡</div>
+                </div>
+                <div class="book-info">
+                    <h3>Modern Europeen History</h3>
+                    <p>Zainab Esmat Rashed</p>
+                    <div class="book-year">1998 | HS-118</div>
+                    
+                </div>
+            </div>
+
+
+            <div class="book-card">
+                <div class="book-cover color7">
+                    
+                    <div class="heart">♡</div>
+                </div>
+                <div class="book-info">
+                    <h3>History of the Arab World</h3>
+                    <p>Enas Hosny El-Behagy</p>
+                    <div class="book-year">2015 | HS-120</div>
+                    
+                </div>
+            </div>
+
+
+            <div class="book-card">
+                <div class="book-cover color8">
+                    
+                    <div class="heart">♡</div>
+                </div>
+                <div class="book-info">
+            <h3>History of the Arab Wars</h3>
+                    <p>Muhammad ibn Ishaq</p>
+                    <div class="book-year">1928 | HS-125</div>
+                    
+                </div>
+            </div>
+
+        </div>
+
+
+        <!-- Pagination -->
+
+        <div class="pagination">
+            <a href="#">‹</a>
+            <a href="#" class="active">1</a>
+            <a href="#">2</a>
+            <a href="#">3</a>
+            <a href="#">›</a>
+        </div>
+
+    </main>
+
+</div>
+
+</body>
+</html>

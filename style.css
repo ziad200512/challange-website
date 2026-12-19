@@ -1,0 +1,462 @@
+html {
+    scroll-behavior: smooth;
+}
+
+*,
+*::before,
+*::after {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: white;
+    font-family: system-ui, -apple-system, sans-serif;
+}
+
+a {
+    color: white;
+    padding: 10px;
+    text-decoration: none;
+}
+
+h1 {
+    color: white;
+}
+
+/* Navbar */
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    background-color: rgba(49, 29, 20, 0.88);
+    backdrop-filter: blur(6px);
+    padding: 12px 36px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+}
+
+ul {
+    display: flex;
+    gap: 20px;
+    font-size: 18px;
+}
+
+nav a.home,
+nav a[href="#books"],
+nav a[href="#about"],
+nav a[href="#contact"] {
+    color: #fff;
+    
+}
+
+a:hover {
+    color: brown;x`
+}
+
+/* Hero */
+.hero {
+    background-image: linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)),
+        url("image/WhatsApp Image 2026-12-04 at 3.58.34 AM.jpeg");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    width: 100%;
+    min-height: 100vh;
+    color: white;
+    font-size: 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    letter-spacing: 2px;
+    line-height: 1.5;
+    padding: 100px 20px 40px;
+}
+
+.hero .btn {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 20px;
+    justify-content: center;
+}
+
+.hero .btn a {
+    background-color: brown;
+    padding: 10px 24px;
+    border-radius: 20px;
+    font-size: 17px;
+    color: white;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.hero .btn a:hover {
+    background-color: rgba(165, 42, 42, 0.88);
+    color: black;
+}
+
+button {
+    background-color: brown;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 20px;
+    margin: 7px;
+    font-size: 17px;
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background-color: rgba(165, 42, 42, 0.837);
+    color: black;
+}
+
+/* About */
+.about {
+    scroll-margin-top: 80px;
+}
+
+.about h1 {
+    color: black;
+    margin: 50px auto;
+    display: flex;
+    justify-content: center;
+    text-align: center;
+    padding: 0 16px;
+}
+
+.content {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    padding: 0 30px;
+}
+
+.content h2 {
+    text-align: center;
+    margin-bottom: 25px;
+    color: chocolate;
+    font-size: 28px;
+}
+
+.content img {
+    width: 40%;
+    max-width: 520px;
+    border-radius: 24px;
+    object-fit: cover;
+}
+
+.content p {
+    line-height: 2;
+    max-width: 900px;
+    text-align: justify;
+    font-size: 17px;
+}
+
+.why h2 {
+    font-size: 25px;
+    color: rgb(157, 14, 14);
+    margin: 40px auto 20px;
+    text-align: center;
+}
+
+.choose {
+    display: flex;
+    justify-content: space-between;
+    gap: 30px;
+    margin: 30px auto;
+    max-width: 1200px;
+    padding: 0 24px;
+}
+
+.one,
+.two,
+.three {
+    flex: 1;
+    text-align: center;
+    padding: 24px 16px;
+    background-color: #f8f5f0;
+    border-radius: 10px;
+    box-shadow: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px;
+}
+
+.choose i {
+    font-size: 35px;
+    color: #b87942;
+    margin-bottom: 15px;
+}
+
+.choose h3 {
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+.choose p {
+    color: #666;
+    line-height: 1.6;
+}
+
+/* Books */
+.books {
+    scroll-margin-top: 80px;
+}
+
+.books h3 {
+    font-size: 26px;
+    margin-top: 90px;
+    font-weight: 700;
+    margin-bottom: 15px;
+    text-align: center;
+    color: #b87942;
+}
+
+.books h1 {
+    font-size: 40px;
+    font-weight: 900;
+    margin-bottom: 10px;
+    text-align: center;
+    color: #b87942;
+}
+
+.books p {
+    font-size: 15px;
+    font-weight: 400;
+    margin-bottom: 25px;
+    text-align: center;
+    color: black;
+}
+
+.book-search {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    margin: 10px auto;
+    justify-content: center;
+    padding: 0 16px;
+}
+
+.book-search input {
+    width: 300px;
+    max-width: 100%;
+    height: 44px;
+    padding: 0 16px;
+    border: 1px solid #b87942;
+    border-radius: 15px 0 0 15px;
+    box-shadow: rgba(245, 205, 131, 0.615) 0px 5px 15px 0px;
+    outline: none;
+}
+
+.book-search button {
+    background-color: #b87942;
+    color: white;
+    height: 44px;
+    padding: 0 22px;
+    border-radius: 0 20px 20px 0;
+    cursor: pointer;
+    margin: 0;
+    margin-left: -1px;
+    transition: 0.3s;
+}
+
+.book-search button:hover {
+    background-color: #9b6338;
+    color: white;
+}
+
+.categories {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin: 30px 16px 32px;
+}
+
+.cat-btn {
+    border: 1px solid #dfd7f2;
+    background: #fff;
+    color: black;
+    padding: 8px 16px;
+    border-radius: 999px;
+    cursor: pointer;
+    font-size: 0.9rem;
+}
+
+.cat-btn:hover,
+.cat-btn.active {
+    background-color: brown;
+    color: #fff;
+}
+
+.section-title {
+    font-size: 25px;
+    margin-bottom: 16px;
+    padding-left: 40px;
+    text-align: start;
+}
+
+.books-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    margin: 0 auto 36px;
+    max-width: 1300px;
+    padding: 0 20px;
+    justify-content: center;
+    align-items: stretch;
+}
+
+.book-card {
+    display: flex;
+    gap: 14px;
+    background: #97886e;
+    padding: 20px;
+    border-radius: 14px;
+    box-shadow: 0 4px 14px rgba(31, 27, 46, 0.08);
+    align-items: center;
+    flex: 1 1 360px;
+    max-width: 410px;
+    overflow: hidden;
+}
+
+.book-card img {
+    width: 150px;
+    min-width: 150px;
+    height: 185px;
+    border-radius: 14px;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+.book-info h3 {
+    font-size: 1.05rem;
+    margin-bottom: 4px;
+    color: #fff;
+}
+
+.book-info p {
+    font-size: 0.88rem;
+    color: #f3ece2;
+    margin-bottom: 10px;
+    text-align: start;
+}
+
+.book-info a {
+    display: inline-block;
+    font-size: 0.85rem;
+    padding: 4px 0;
+    text-decoration: none;
+    color: #183d60;
+    font-weight: bold;
+}
+
+/* Footer */
+footer {
+    background-color: #2b1d14;
+    color: #fff;
+    text-align: center;
+    padding: 40px 20px 20px;
+    margin-top: 50px;
+    scroll-margin-top: 80px;
+}
+
+footer h2 {
+    color: rgb(222, 184, 135);
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+.footer-wrapper {
+    display: flex;
+    flex-wrap: wrap;
+    flex-direction: row-reverse;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 40px;
+    gap: 30px;
+}
+
+.contact-info {
+    text-align: center;
+    flex: 1 1 300px;
+}
+
+.contact-details {
+    margin: 20px 0;
+    line-height: 2;
+    font-size: 17px;
+}
+
+.contact-details i {
+    color: rgb(222, 184, 135);
+    margin-left: 8px;
+}
+
+.contact-details a {
+    color: #fff;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.contact-details a:hover {
+    color: rgb(222, 184, 135);
+    text-decoration: underline;
+}
+
+.contact-map {
+    width: 350px;
+    max-width: 100%;
+    height: 220px;
+    flex-shrink: 0;
+}
+
+.contact-map iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    border-radius: 12px;
+}
+
+.copyright {
+    border-top: 1px solid #4a3525;
+    padding-top: 15px;
+    margin-top: 20px;
+    font-size: 14px;
+    color: #ccc;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+    .content,
+    .choose {
+        flex-direction: column;
+    }
+
+    .content img {
+        width: 100%;
+        max-width: 480px;
+    }
+
+    nav {
+        flex-direction: column;
+        gap: 10px;
+        padding: 12px 16px;
+    }
+
+    ul {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+    }
+}
+nav ul li a:hover {
+    color: brown !important;
+}
