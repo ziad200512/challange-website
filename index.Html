@@ -7,18 +7,23 @@
   <title>Tanta University Library</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
   <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="logoIcons.jpg">
 </head>
-
+<!-- laste update  -->
 <body>
   <header>
     <nav>
       <h1>Tanta University Library</h1>
       <ul>
         <li><a href="#home" class="home">Home</a></li>
-        <li><a href="#books">Books</a></li>
         <li><a href="#about">About</a></li>
+        <li><a href="#books">Books</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
+      <div class="nav-buttons">
+    <a href="Sign Up.html" target="_blank" class="signup">Sign Up</a>
+    <a href="login.html" target="_blank" class="login">Login</a>
+</div>
     </nav>
   </header>
 
@@ -34,7 +39,7 @@
   <section class="about" id="about">
     <h1>Welcome to Faculty of Arts Library</h1>
     <div class="content">
-      <img src="image.about.jpeg" alt="Faculty of Arts Library">
+      <img src="image/image.about.jpeg" alt="Faculty of Arts Library">
       <div>
         <h2>About Faculty of Arts Library</h2>
         <p>
@@ -88,7 +93,7 @@
 
     <div class="categories">
       <button type="button" class="cat-btn active">All Books</button>
-      <button type="button" class="cat-btn">Literature</button>
+      <button type="button" class="cat-btn">English</button>
       <button type="button" class="cat-btn">History</button>
       <button type="button" class="cat-btn">Psychology</button>
       <button type="button" class="cat-btn">Sociology</button>
@@ -97,57 +102,57 @@
     <h2 class="section-title">Featured Books</h2>
 
     <div class="books-grid">
-      <div class="book-card">
-        <img src="WhatsApp Image 2026-12-14 at 4.06.03 AM.jpeg" alt="World History">
+      <div class="book-card" data-category="History">
+        <img src="image/HistoryBook.jpeg" alt="World History">
         <div class="book-info">
           <h3>History</h3>
           <p>Ibn al-Athir</p>
-          <a href="" target="_blank">View Details →</a>
+          <a href="Noor-Book.com  ØªØ§Ø±Ù_Ø® Ù_ØµØ± Ø§Ù_Ù_Ø¯Ù_Ù_Ø© 3 .pdf">View Details →</a>
         </div>
       </div>
 
-      <div class="book-card">
-        <img src="WhatsApp Image 2026-12-14 at 3.15.42 AM.jpeg" alt="Psychology Basics">
+      <div class="book-card" data-category="Psychology">
+        <img src="image/PsychologyBook.jpeg" alt="Psychology Basics">
         <div class="book-info">
           <h3>Psychology</h3>
           <p>Arthur C. Guyton</p>
-          <a href="" target="_blank">View Details →</a>
+          <a href="Noor-Book.com  physiology 2 .pdf">View Details →</a>
         </div>
       </div>
 
-      <div class="book-card">
-        <img src="WhatsApp Image 2026-12-14 at 4.12.27 AM.jpeg" alt="Sociology">
+      <div class="book-card" data-category="Sociology">
+        <img src="image/SociologyBook.jpeg" alt="Sociology">
         <div class="book-info">
           <h3>Sociology</h3>
           <p>David G. Myers</p>
-          <a href="" target="_blank">View Details →</a>
+          <a href="تفسير الأحلام_44168_Foulabook.com_.pdf">View Details →</a>
         </div>
       </div>
 
-      <div class="book-card">
-        <img src="WhatsApp Image 2026-12-14 at 4.12.21 AM.jpeg" alt="English Literature">
+      <div class="book-card" data-category="English">
+        <img src="image/EnglishBook.jpeg" alt="English Literature">
         <div class="book-info">
           <h3>English</h3>
           <p>William Shakespeare</p>
-          <a href="" target="_blank">View Details →</a>
+          <a href="hamlet_PDF_FolgerShakespeare.pdf">View Details →</a>
         </div>
       </div>
 
-      <div class="book-card">
-        <img src="WhatsApp Image 2026-12-14 at 3.18.00 AM.jpeg" alt="Information Technology">
+      <div class="book-card" data-category="Information Technology">
+        <img src="image/Information TechnologyBook.jpeg" alt="Information Technology">
         <div class="book-info">
           <h3>Information Technology</h3>
           <p>Melvil Dewey</p>
-          <a href="" target="_blank">View Details →</a>
+          <a href="برمجة الويب_ (1).pdf">View Details →</a>
         </div>
       </div>
 
-      <div class="book-card">
-        <img src="WhatsApp Image 2026-12-14 at 3.53.30 AM.jpeg" alt="Arabic Literature">
+      <div class="book-card" data-category="Arabic">
+        <img src="image/ArabicBook.jpeg" alt="Arabic Literature">
         <div class="book-info">
           <h3>Arabic</h3>
           <p>Naguib Mahfouz</p>
-          <a href="" target="_blank">View Details →</a>
+          <a href="Arabice.html">View Details →</a>
         </div>
       </div>
     </div>
@@ -186,6 +191,7 @@
 
     <p class="copyright">&copy; 2026 Ziad - Ibrahim - Basmala - Roqia</p>
   </footer>
+  <script src="main.js"></script>
 </body>
 
 </html>

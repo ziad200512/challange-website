@@ -27,13 +27,14 @@ h1 {
 }
 
 /* Navbar */
+
 nav {
     display: flex;
     justify-content: space-between;
     align-items: center;
     width: 100%;
-    background-color: rgba(49, 29, 20, 0.88);
-    backdrop-filter: blur(6px);
+    box-sizing: border-box;
+    background-color: rgba(49, 29, 20, 0.662);
     padding: 12px 36px;
     position: fixed;
     top: 0;
@@ -41,28 +42,53 @@ nav {
     z-index: 1000;
 }
 
-ul {
+nav h1 {
+    margin: 0;
+    font-size: 28px;
+    white-space: nowrap;
+}
+
+nav ul {
     display: flex;
-    gap: 20px;
+    align-items: center;
+    gap: 30px;
     font-size: 18px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
 }
 
-nav a.home,
-nav a[href="#books"],
-nav a[href="#about"],
-nav a[href="#contact"] {
-    color: #fff;
-    
+nav ul a {
+    color: white;
+    text-decoration: none;
 }
 
-a:hover {
-    color: brown;x`
+.nav-buttons {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: auto;
+    padding: 0;
+    flex-shrink: 0;
+}
+
+.nav-buttons a {
+    text-decoration: none;
+    background-color:transparent;
+    color: white;
+    padding: 12px 30px;
+    border-radius: 30px;
+    white-space: nowrap;
+}
+
+nav a:hover {
+    color: brown;
 }
 
 /* Hero */
 .hero {
     background-image: linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)),
-        url("image/WhatsApp Image 2026-12-04 at 3.58.34 AM.jpeg");
+        url("image/Homeimage.jpeg");
     background-size: cover;
     background-position: center;
     background-attachment: fixed;
@@ -283,7 +309,7 @@ button:hover {
 .cat-btn {
     border: 1px solid #dfd7f2;
     background: #fff;
-    color: black;
+    color: rgb(1, 1, 1);
     padding: 8px 16px;
     border-radius: 999px;
     cursor: pointer;
@@ -298,8 +324,9 @@ button:hover {
 
 .section-title {
     font-size: 25px;
-    margin-bottom: 16px;
-    padding-left: 40px;
+    color: #b87942;
+    margin-bottom: 20px;
+    padding-left: 50px;
     text-align: start;
 }
 
@@ -317,7 +344,7 @@ button:hover {
 .book-card {
     display: flex;
     gap: 14px;
-    background: #97886e;
+    background:rgba(235, 144, 65, 0.268);
     padding: 20px;
     border-radius: 14px;
     box-shadow: 0 4px 14px rgba(31, 27, 46, 0.08);
@@ -339,22 +366,22 @@ button:hover {
 .book-info h3 {
     font-size: 1.05rem;
     margin-bottom: 4px;
-    color: #fff;
+    color: black;
 }
 
 .book-info p {
     font-size: 0.88rem;
-    color: #f3ece2;
+    color: #271f1f;
     margin-bottom: 10px;
-    text-align: start;
+    text-align: center;
 }
 
 .book-info a {
     display: inline-block;
     font-size: 0.85rem;
-    padding: 4px 0;
+    padding: 4px 15px;
     text-decoration: none;
-    color: #183d60;
+    color: brown;
     font-weight: bold;
 }
 
@@ -378,7 +405,7 @@ footer h2 {
     display: flex;
     flex-wrap: wrap;
     flex-direction: row-reverse;
-    justify-content: space-between;
+    justify-content:flex-start;
     align-items: center;
     padding: 20px 40px;
     gap: 30px;
@@ -433,8 +460,235 @@ footer h2 {
     color: #ccc;
 }
 
+    /* signup */
+.signup-container{
+    width: 500px;
+    margin: 50px auto;
+    padding: 35px;
+    background-color: white;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+}
+
+.signup-container h1{
+    text-align: center;
+    color: black;
+    margin-bottom: 10px;
+    font-size: 28px;
+}
+
+.signup-container p{
+    text-align: center; 
+    margin-bottom: 7px; font-size: 14px;
+}
+form label{
+    display: block;
+    margin-bottom: 7px;
+    font-size: 14px;
+}
+form input{
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 18px; 
+    border: 1px solid #ddd;
+    border-radius: 7px;
+    outline: none;
+    font-size: 14px;
+}
+input:focus{
+    border-color: #b87942;
+}
+
+form button{
+    width: 100%;
+    padding: 13px; 
+    border: none;
+    border-radius: 7px; 
+    background-color: rgba(133, 76, 41, 0.66); 
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    /* cursor: pointer; */
+}
+form button:hover{
+    background-color: #713c1db5;
+}
+
+.or{
+    position: relative;
+    width: 100%;
+    height: 20px;
+    margin: 25px 0;
+    
+}
+.or span{
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: white;
+    padding: 0 10px;
+    color: #888;
+    font-size: 14px;
+}
+
+.or::before{
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background-color:#ddd ;
+
+}
+
+.social-btn{
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 12px;
+    background-color: white;
+    color: rgb(17, 7, 7);
+    border: 1px solid #ddd;
+    border-radius: 7px;
+    font-size: 14px;
+}
+
+.social-btn:hover{
+    background-color: #f5f5f5;
+}
+.account p{
+    text-align: center;
+    margin-top: 20px;
+    color: #666;
+    font-size: 14px;
+}
+.account p a{
+    color: rgb(115, 39, 25);
+    text-decoration: none;
+    font-weight: bold;
+}
+/*login*/
+
+.login-container{
+    width: 500px;
+    margin: 50px auto;
+    padding: 35px;
+    background-color: white;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1) 
+}
+.login-container h1{
+    text-align: center;
+    color: black;
+    margin-bottom: 10px;
+    font-size: 28px; 
+}
+.login-container p{
+    text-align: center; 
+    margin-bottom: 7px; font-size: 14px;  
+}
+form label{
+    display: block;
+    margin-bottom: 7px;
+    font-size: 14px;
+}
+.login-container form a{
+    display: block;
+    text-align: right;
+    margin-bottom: 15px;
+    color: #b87942;
+    text-decoration: none;
+    font-size: 15px;
+}
+form input{
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 18px; 
+    border: 1px solid #ddd;
+    border-radius: 7px;
+    outline: none;
+    font-size: 14px;
+}
+#remember{
+width: auto;
+display: inline-block;
+margin-right: 8px;
+}
+#remember + label{
+    display: inline-block;
+}
+
+input:focus{
+    border-color: #b87942;
+}
+form button{
+    width: 100%;
+    padding: 13px; 
+    border: none;
+    border-radius: 7px; 
+    background-color: rgba(133, 76, 41, 0.66); 
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+}
+form button:hover{
+    background-color: #713c1db5;
+}
+.or{
+    position: relative;
+    width: 100%;
+    height: 20px;
+    margin: 25px 0;
+    
+}
+.or span{
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: white;
+    padding: 0 10px;
+    color: #888;
+    font-size: 14px;
+}
+
+.or::before{
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background-color:#ddd ;
+
+}
+
+.social-btn{
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 12px;
+    background-color: white;
+    color: rgb(17, 7, 7);
+    border: 1px solid #ddd;
+    border-radius: 7px;
+    font-size: 14px;
+}
+
+.social-btn:hover{
+    background-color: #f5f5f5;
+}
+.account p{
+    text-align: center;
+    margin-top: 20px;
+    color: #666;
+    font-size: 14px;
+}
+.account p a{
+    color: rgb(105, 43, 13);
+    text-decoration: none;
+    font-weight: bold;
+}
 /* Responsive */
-@media (max-width: 900px) {
+/* @media (max-width: 900px) {
     .content,
     .choose {
         flex-direction: column;
@@ -459,4 +713,239 @@ footer h2 {
 }
 nav ul li a:hover {
     color: brown !important;
+} */
+
+
+/* Responsive */
+@media (max-width: 900px) {
+
+    /* Navbar */
+    nav {
+        flex-direction: column;
+        gap: 8px;
+        padding: 12px 16px;
+    }
+
+    nav h1 {
+        font-size: 24px;
+        text-align: center;
+    }
+
+    ul {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 5px;
+        font-size: 16px;
+    }
+
+    nav a {
+        padding: 7px;
+    }
+
+
+    /* Hero */
+    .hero {
+        min-height: 100vh;
+        padding: 140px 20px 50px;
+        font-size: 24px;
+        letter-spacing: 1px;
+    }
+
+    .hero h2 {
+        font-size: 28px;
+    }
+
+    .hero p {
+        font-size: 18px;
+    }
+
+
+    /* About */
+    .content {
+        flex-direction: column;
+        padding: 0 20px;
+    }
+
+    .content img {
+        width: 100%;
+        max-width: 480px;
+    }
+
+    .content p {
+        font-size: 16px;
+        line-height: 1.8;
+    }
+
+    .choose {
+        flex-direction: column;
+        padding: 0 20px;
+        gap: 20px;
+    }
+
+
+    /* Books */
+    .books h3 {
+        font-size: 22px;
+    }
+
+    .books h1 {
+        font-size: 34px;
+    }
+
+    .section-title {
+        padding-left: 20px;
+        text-align: center;
+    }
+
+    .books-grid {
+        padding: 0 16px;
+        gap: 18px;
+    }
+
+    .book-card {
+        width: 100%;
+        max-width: 500px;
+        flex: 1 1 100%;
+    }
+
+
+    /* Footer */
+    .footer-wrapper {
+        flex-direction: column;
+        padding: 20px;
+        gap: 30px;
+    }
+
+    .contact-map {
+        width: 100%;
+        max-width: 500px;
+    }
+}
+
+
+/* Small phones */
+@media (max-width: 600px) {
+
+    /* Navbar */
+    nav h1 {
+        font-size: 20px;
+    }
+
+    ul {
+        font-size: 14px;
+        gap: 2px;
+    }
+
+    nav a {
+        padding: 5px;
+    }
+
+
+    /* Hero */
+    .hero {
+        padding: 150px 15px 40px;
+    }
+
+    .hero h2 {
+        font-size: 24px;
+    }
+
+    .hero p {
+        font-size: 16px;
+    }
+
+    .hero .btn a {
+        font-size: 15px;
+        padding: 9px 18px;
+    }
+
+
+    /* About */
+    .about h1 {
+        font-size: 27px;
+        margin: 40px auto;
+    }
+
+    .content h2 {
+        font-size: 24px;
+    }
+
+    .content p {
+        font-size: 15px;
+        line-height: 1.8;
+    }
+
+
+    /* Search */
+    .book-search {
+        width: 100%;
+        padding: 0 15px;
+    }
+
+    .book-search input {
+        width: 70%;
+        min-width: 0;
+    }
+
+    .book-search button {
+        width: 30%;
+        padding: 0 10px;
+        font-size: 14px;
+    }
+
+
+    /* Categories */
+    .categories {
+        gap: 5px;
+        margin: 25px 10px;
+    }
+
+    .cat-btn {
+        font-size: 13px;
+        padding: 7px 12px;
+    }
+
+
+    /* Book cards */
+    .book-card {
+        padding: 14px;
+        gap: 12px;
+    }
+
+    .book-card img {
+        width: 110px;
+        min-width: 110px;
+        height: 150px;
+    }
+
+    .book-info h3 {
+        font-size: 17px;
+    }
+
+    .book-info p {
+        font-size: 13px;
+    }
+
+    .book-info a {
+        font-size: 12px;
+        padding: 4px 8px;
+    }
+
+
+    /* Footer */
+    footer {
+        padding: 30px 15px 15px;
+    }
+
+    footer h2 {
+        font-size: 24px;
+    }
+
+    .contact-details {
+        font-size: 14px;
+    }
+
+    .contact-map {
+        height: 200px;
+    }
 }
