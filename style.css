@@ -948,25 +948,26 @@ nav ul li a:hover {
     .contact-map {
         height: 200px;
     }
-}@media (max-width: 768px) {
+}@media (max-width: 768px)
+ {
   header,
   nav {
     flex-direction: column;
     align-items: center;
-    gap: 10px;
-    padding: 12px;
+    gap: 6px;
+    padding: 8px 10px;
   }
 
   nav ul {
     flex-wrap: wrap;
     justify-content: center;
-    gap: 12px;
-    padding: 0;
+    gap: 8px;
+    padding: 0.9rem;
   }
 
   .nav-buttons {
     display: flex;
-    gap: 10px;
+    gap: 8px;
   }
 
   .hero h1 {
